@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      width: 350px;
+      padding: 15px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      margin: 0;
+    }
+    h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #4285f4;
+      font-size: 18px;
+    }
+    p {
+      font-size: 14px;
+      line-height: 1.4;
+      color: #555;
+      margin: 10px 0;
+    }
+    .section {
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .section:last-child {
+      border-bottom: none;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 5px;
+    }
+    input[type="password"],
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 13px;
+      box-sizing: border-box;
+      font-family: monospace;
+    }
+    input[type="password"]:focus,
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #4285f4;
+      box-shadow: 0 0 3px rgba(66, 133, 244, 0.3);
+    }
+    button {
+      background-color: #4285f4;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 8px;
+    }
+    button:hover {
+      background-color: #3367d6;
+    }
+    button:active {
+      background-color: #2952a3;
+    }
+    .hint {
+      background: #f1f3f4;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+    .status {
+      font-size: 12px;
+      margin-top: 8px;
+      padding: 8px;
+      border-radius: 4px;
+      text-align: center;
+    }
+    .status.success {
+      background-color: #e8f5e9;
+      color: #2e7d32;
+    }
+    .status.error {
+      background-color: #ffebee;
+      color: #c62828;
+    }
+    .status.info {
+      background-color: #e3f2fd;
+      color: #1565c0;
+    }
+  </style>
+</head>
+<body>
+  <h2>🌍 Переводчик Gemini</h2>
+
+  <div class="section">
+    <p><strong>Как использовать:</strong></p>
+    <p>Выделите любой текст на веб-странице и расширение переведёт его на русский язык.</p>
+  </div>
+
+  <div class="section">
+    <h3 style="margin-top: 0; color: #333; font-size: 14px;">Настройка API ключа</h3>
+    <label for="apiKeyInput">Google Gemini API Key:</label>
+    <input
+      type="password"
+      id="apiKeyInput"
+      placeholder="Введите ваш API ключ от Google Gemini"
+    >
+    <button id="saveButton">Сохранить ключ</button>
+    <div id="statusMessage"></div>
+  </div>
+
+  <div class="section hint">
+    <strong>📝 Как получить API ключ:</strong>
+    <ol style="margin: 8px 0; padding-left: 20px; font-size: 12px;">
+      <li>Перейдите на <a href="https://aistudio.google.com/app/apikeys" target="_blank" style="color: #4285f4;">aistudio.google.com/app/apikeys</a></li>
+      <li>Нажмите "Create API key"</li>
+      <li>Выберите существующий или создайте новый проект</li>
+      <li>Скопируйте API ключ и вставьте его выше</li>
+    </ol>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

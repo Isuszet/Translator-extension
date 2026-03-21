@@ -1,0 +1,26 @@
+{
+    "manifest_version": 3,
+    "name": "Переводчик",
+    "version": "1.0",
+    "description": "Переводит выделенный текст на русский с помощью Gemini AI",
+    "permissions": [
+      "activeTab"
+    ],
+    "host_permissions": [
+      "https://generativelanguage.googleapis.com/*"
+    ],
+    "background": {
+      "service_worker": "background.js"
+    },
+    "action": {
+      "default_title": "Переводчик Gemini",
+      "default_popup": "popup.html"
+    },
+    "content_scripts": [
+      {
+        "matches": ["<all_urls>"],
+        "js": ["content.js"],
+        "css": ["content.css"]
+      }
+    ]
+  }
