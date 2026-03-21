@@ -1,153 +1,98 @@
-# Переводчик - Расширение для Chrome
+# Translator — Chrome Extension
 
-Расширение для браузера Chrome, которое переводит выделенный текст на русский язык с помощью Google Gemini AI.
+A Chrome extension that instantly translates selected text to Russian using Google Gemini AI.
 
-## 🌟 Возможности
+## Features
 
-- **Мгновенный перевод** - просто выделите текст на любой веб-странице
-- **Умное определение языка** - автоматически определяет, нужен ли перевод
-- **Красивый интерфейс** - современный дизайн с плавными анимациями
-- **Работает везде** - работает на всех веб-сайтах
-- **Быстрый и точный** - использует модель Gemini 2.5 Flash для быстрого и качественного перевода
+- **Instant translation** — select any text on any webpage and get a translation popup
+- **Smart language detection** — skips translation if the text is already in Russian
+- **Clean UI** — modern popup with smooth animations
+- **Works everywhere** — compatible with all websites
+- **Fast & accurate** — powered by Gemini 2.5 Flash model
 
-## 📋 Требования
+## Requirements
 
-- Google Chrome или другой браузер на базе Chromium
-- API ключ от Google Gemini AI (бесплатный)
+- Google Chrome or any Chromium-based browser
+- Google Gemini API key (free tier available)
 
-## 🚀 Установка
+## Installation
 
-### Шаг 1: Получение API ключа
+### Step 1: Get an API key
 
-1. Перейдите на [Google AI Studio](https://aistudio.google.com/app/apikey)
-2. Войдите в свой Google аккаунт
-3. Нажмите "Create API Key"
-4. Скопируйте полученный API ключ
+1. Go to [Google AI Studio](https://aistudio.google.com/app/apikey)
+2. Sign in with your Google account
+3. Click **Create API Key** and copy it
 
-### Шаг 2: Настройка расширения
+### Step 2: Load the extension
 
-1. Откройте файл `background.js`
-2. Найдите строку с `GEMINI_API_KEY`:
-   ```javascript
-   const GEMINI_API_KEY = 'ВАШ_API_КЛЮЧ';
-   ```
-3. Замените `ВАШ_API_КЛЮЧ` на ваш реальный API ключ
+1. Open Chrome and navigate to `chrome://extensions/`
+2. Enable **Developer mode** (top right toggle)
+3. Click **Load unpacked**
+4. Select the extension folder
+5. Open the extension popup and paste your API key
 
-### Шаг 3: Загрузка расширения в Chrome
+## Usage
 
-1. Откройте Chrome и перейдите по адресу `chrome://extensions/`
-2. Включите "Режим разработчика" (Developer mode) в правом верхнем углу
-3. Нажмите "Загрузить распакованное расширение" (Load unpacked)
-4. Выберите папку с расширением
-5. Расширение готово к использованию!
+1. Open any webpage
+2. Select the text you want to translate
+3. A popup will appear with the translation
+4. Click **×** or anywhere outside the popup to close it
 
-## 💡 Использование
-
-1. Откройте любую веб-страницу
-2. Выделите текст, который хотите перевести
-3. Появится всплывающее окно с переводом
-4. Чтобы закрыть окно, нажмите на кнопку "×" или кликните вне окна
-
-## 📁 Структура проекта
+## Project Structure
 
 ```
 Translator-extension/
-├── manifest.json      # Конфигурация расширения
-├── background.js      # Service worker для работы с API Gemini
-├── content.js         # Скрипт для работы с выделенным текстом
-├── content.css        # Стили для окна перевода
-└── README.md          # Документация
+├── manifest.json      # Extension config (Manifest V3)
+├── background.js      # Service worker — Gemini API calls
+├── content.js         # Detects text selection on pages
+├── content.css        # Popup styles
+├── popup.html         # Extension settings popup
+└── popup.js           # Popup logic (API key input)
 ```
 
-## 🔧 Технические детали
+## Tech Stack
 
-### Используемые технологии
+- **Manifest V3** — latest Chrome extension format
+- **Google Gemini API** — `gemini-2.5-flash` model
+- **Vanilla JavaScript** — zero dependencies
 
-- **Manifest V3** - последняя версия API расширений Chrome
-- **Google Gemini API** - модель `gemini-2.5-flash` для перевода
-- **Vanilla JavaScript** - без внешних зависимостей
+## How It Works
 
-### Как это работает
+1. `content.js` monitors text selection events on the page
+2. On selection, a translation popup is created
+3. A request is sent to `background.js` via Chrome Runtime API
+4. `background.js` calls the Gemini API
+5. The translation is displayed in the popup
 
-1. `content.js` отслеживает выделение текста на странице
-2. При выделении текста создается всплывающее окно
-3. Запрос на перевод отправляется в `background.js` через Chrome Runtime API
-4. `background.js` отправляет запрос в Gemini API
-5. Полученный перевод отображается во всплывающем окне
+## Configuration
 
-### API запрос
+### Change the Gemini model
 
-Расширение использует Google Gemini API v1beta с моделью `gemini-2.5-flash`:
+Edit the API URL in `background.js`:
 
 ```javascript
-POST https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
+// Available models:
+// gemini-2.5-flash  (fast, recommended)
+// gemini-1.5-flash  (fast, stable)
+// gemini-1.5-pro    (more powerful)
 ```
 
-## ⚙️ Настройка
+### Change the target language
 
-### Изменение модели
+Edit the prompt in `background.js` to translate into any language instead of Russian.
 
-Если хотите использовать другую модель Gemini, измените URL в `background.js`:
+## Troubleshooting
 
-```javascript
-// Доступные модели:
-// gemini-2.5-flash (быстрая, рекомендуется)
-// gemini-1.5-flash (быстрая, стабильная)
-// gemini-1.5-pro (более мощная)
-// gemini-pro (стабильная, но старше)
+**Translation popup doesn't appear**
+- Check the browser console (F12) for errors
+- Make sure your API key is saved in the extension popup
+- Verify the extension is enabled at `chrome://extensions/`
 
-const response = await fetch(
-  'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent',
-  // ...
-);
-```
+**API key not working**
+- Make sure you copied the full key
+- Check that the key has Gemini API access enabled
+- Try generating a new key
 
-### Изменение языка перевода
+## License
 
-По умолчанию расширение переводит на русский язык. Чтобы изменить язык, отредактируйте промпт в `background.js`:
-
-```javascript
-text: `Переведи следующий текст на [ВАШ ЯЗЫК]. Если текст уже на [ВАШ ЯЗЫК], просто верни его без изменений. Отвечай только переводом, без дополнительных комментариев.
-
-Текст: "${text}"`
-```
-
-## 🐛 Решение проблем
-
-### Ошибка "models/gemini-2.5-flash is not found"
-
-- Убедитесь, что используете актуальное имя модели
-- Проверьте, что ваш API ключ активен
-- Попробуйте использовать другую модель (например, `gemini-1.5-flash`)
-
-### Перевод не появляется
-
-- Проверьте консоль браузера (F12) на наличие ошибок
-- Убедитесь, что API ключ правильно указан в `background.js`
-- Проверьте, что расширение включено в `chrome://extensions/`
-
-### API ключ не работает
-
-- Убедитесь, что API ключ скопирован полностью
-- Проверьте, что у API ключа есть доступ к Gemini API
-- Создайте новый API ключ, если старый не работает
-
-## 📝 Лицензия
-
-Этот проект создан в образовательных целях. Используйте на свой страх и риск.
-
-## 🤝 Вклад
-
-Если вы хотите улучшить расширение:
-
-1. Создайте форк проекта
-2. Внесите изменения
-3. Отправьте Pull Request
-
-## 📧 Поддержка
-
-Если у вас возникли вопросы или проблемы, создайте Issue в репозитории проекта.
-
----
-
-**Приятного использования!** 🚀
+MIT — free for personal and commercial use.
